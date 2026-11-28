@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Development Training – Daily Diary</title>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--text:#1d2433;--muted:#5d667a;--accent:#2f5bea;--accent-text:#fff;--border:#dfe3ec;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2030;--text:#e8ebf3;--muted:#98a1b8;--accent:#6b8cff;--accent-text:#0d1220;--border:#2d3448;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:20px}
+.day{font:inherit;text-align:left;cursor:pointer;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.day b{display:block;font-size:1rem}
+.day span{font-size:.78rem;color:var(--muted)}
+.day:hover{border-color:var(--accent)}
+.day.active{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.day.active span{color:var(--accent-text);opacity:.85}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.panel h2{margin:0 0 2px;font-size:1.3rem}
+.date{color:var(--muted);margin:0 0 12px;font-size:.9rem}
+.panel h3{font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin:18px 0 6px}
+.panel ul,.panel ol{margin:0;padding-left:22px}
+.hint{color:var(--muted);text-align:center;padding:30px 0}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tools input{flex:1;min-width:180px;font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.prog{flex:1;min-width:160px}.prog small{color:var(--muted)}
+.bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.day.done::after{content:"✓";float:right;font-weight:700;color:#1fa971}
+.day.active.done::after{color:var(--accent-text)}
+.day.hide{display:none}
+.panel{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+details{border-top:1px solid var(--border);padding:10px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;font-size:.9rem}
+details>:not(summary){margin-top:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:inherit;cursor:pointer;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.btn:hover:not(:disabled){border-color:var(--accent)}.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.kbd{color:var(--muted);font-size:.8rem;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Web Development Training – Daily Diary</h1>
+  <p class="sub">Click a day to view its content. Use ← → keys to move between days.</p>
+  <div class="tools"><input id="q" type="search" placeholder="Search topics (e.g. forms, Bootstrap, DOM)…"><div class="prog"><small id="ptxt"></small><div class="bar"><i id="pbar"></i></div></div></div>
+  <div class="days" id="days"></div>
+  <div class="panel" id="panel"><p class="hint">Select a day above to see what was covered.</p></div>
+</div>
+<script>
+const D=[
+{n:1,date:"22 June 2026 (Monday)",topic:"Introduction to Web Development",intro:"The first day of training focused on understanding the fundamentals of web development and its importance in the software industry.",
+topics:["Introduction to web development and its applications.","Difference between websites and web applications.","Understanding frontend and backend development.","Introduction to client-server architecture.","Overview of HTML, CSS and JavaScript.","Understanding web browsers and web servers.","Introduction to code editors and development environments."],
+work:["Explored different types of websites.","Observed the structure and layout of existing websites.","Installed and explored Visual Studio Code.","Learned how to create and save project files."],
+out:"Gained basic knowledge of web development, its technologies and the tools required to start developing websites."},
+{n:2,date:"23 June 2026 (Tuesday)",topic:"Introduction to HTML",intro:"The second day focused on HTML, which is the basic building block of web pages.",
+topics:["Introduction to HyperText Markup Language (HTML).","Understanding the basic structure of an HTML document.","Explanation of DOCTYPE, HTML, HEAD and BODY tags.","Use of heading tags from H1 to H6.","Paragraph and line-break tags.","Understanding HTML elements and attributes.","Creating and saving HTML files."],
+work:["Created the first HTML webpage.","Added headings and paragraphs.","Practiced using different HTML tags.","Opened HTML files in a web browser to view the output."],
+out:"Learned how to create a basic webpage using HTML and understood the importance of HTML structure."},
+{n:3,date:"24 June 2026 (Wednesday)",topic:"HTML Formatting, Links and Images",intro:"The third day covered different HTML elements used to format content and add multimedia components to webpages.",
+topics:["Text formatting using bold, italic and underline tags.","Understanding superscript and subscript tags.","Creating hyperlinks using the anchor tag.","Understanding internal and external links.","Adding images using the image tag.","Learning image attributes such as src and alt.","Understanding absolute and relative file paths."],
+work:["Created a webpage with formatted text.","Added images to the webpage.","Created hyperlinks to external websites.","Practiced connecting multiple HTML pages."],
+out:"Learned how to improve webpage content by adding formatted text, images and navigation links."},
+{n:4,date:"25 June 2026 (Thursday)",topic:"HTML Lists and Tables",intro:"The fourth day focused on organizing information using HTML lists and tables.",
+topics:["Introduction to ordered lists.","Understanding unordered lists.","Creating description lists.","Introduction to HTML tables.","Understanding table, tr, th and td tags.","Learning rowspan and colspan attributes.","Adding borders and headings to tables."],
+work:["Created different types of lists.","Designed a student information table.","Practiced combining rows and columns.","Created a webpage displaying structured information."],
+out:"Understood how to organize and present information in a structured format using HTML lists and tables."},
+{n:5,date:"26 June 2026 (Friday)",topic:"HTML Forms and Input Elements",intro:"The fifth day focused on HTML forms, which are commonly used to collect information from website users.",
+topics:["Introduction to HTML forms.","Understanding the form tag and its attributes.","Different input types such as text, password and email.","Use of radio buttons and checkboxes.","Creating dropdown menus using select and option tags.","Understanding submit and reset buttons.","Introduction to form validation attributes such as required and placeholder."],
+work:["Designed a student registration form.","Added name, email and contact number fields.","Created gender selection using radio buttons.","Added dropdown menus and checkboxes.","Tested the form in a web browser."],
+out:"Learned how to create interactive forms and collect basic user information through HTML."},
+{n:16,date:"13 July 2026 (Monday)",topic:"JavaScript Objects and Events",intro:"The sixteenth day focused on JavaScript objects and event handling to make websites more interactive.",
+topics:["Introduction to JavaScript objects.","Understanding properties and methods.","Storing information in key-value pairs.","Introduction to JavaScript events.","Understanding click and mouse events.","Keyboard and form events.","Introduction to addEventListener()."],
+work:["Created objects containing different properties.","Practiced accessing object values.","Added click events to buttons.","Displayed messages when users interacted with webpage elements.","Created simple interactive webpage features."],
+out:"Learned how JavaScript objects store information and how events help websites respond to user actions."},
+{n:17,date:"14 July 2026 (Tuesday)",topic:"Document Object Model (DOM)",intro:"The seventeenth day focused on DOM manipulation and its role in dynamically updating webpage content.",
+topics:["Introduction to the Document Object Model.","Understanding the relationship between HTML and DOM.","Selecting elements using getElementById().","Using querySelector() and querySelectorAll().","Modifying HTML content using innerHTML and textContent.","Changing CSS styles using JavaScript.","Creating and removing HTML elements dynamically."],
+work:["Selected different HTML elements using JavaScript.","Changed text and headings dynamically.","Modified element colours and styles.","Created interactive content using DOM methods."],
+out:"Understood how JavaScript interacts with HTML elements and dynamically changes webpage content."},
+{n:18,date:"15 July 2026 (Wednesday)",topic:"JavaScript Form Validation",intro:"The eighteenth day focused on validating user information entered into website forms.",
+topics:["Introduction to form validation.","Importance of validating user input.","Checking empty and required fields.","Validating email addresses.","Password validation techniques.","Displaying error and success messages.","Introduction to basic regular expressions."],
+work:["Created a registration form.","Added validation for name and email fields.","Checked password input.","Displayed error messages for incorrect information.","Tested form submission under different conditions."],
+out:"Learned how to validate user input and improve the accuracy and reliability of website forms."},
+{n:19,date:"16 July 2026 (Thursday)",topic:"Integration of HTML, CSS and JavaScript",intro:"The nineteenth day focused on combining the three major frontend technologies to develop functional and interactive webpages.",
+topics:["Understanding the relationship between HTML, CSS and JavaScript.","Creating structured webpages using HTML.","Applying styling using CSS.","Adding functionality using JavaScript.","Handling user interactions.","Understanding browser developer tools.","Introduction to debugging and error identification."],
+work:["Combined HTML, CSS and JavaScript in a single project.","Created interactive buttons and navigation elements.","Added basic functionality to webpage components.","Tested the output in different browsers.","Identified and corrected coding errors."],
+out:"Learned how different frontend technologies work together to create complete and interactive websites."},
+{n:20,date:"17 July 2026 (Friday)",topic:"Introduction to Bootstrap Framework",intro:"The twentieth day introduced Bootstrap, a popular frontend framework used for developing responsive websites.",
+topics:["Introduction to Bootstrap.","Advantages of using Bootstrap.","Understanding the Bootstrap grid system.","Use of containers, rows and columns.","Introduction to Bootstrap buttons.","Designing navigation bars using Bootstrap.","Understanding cards, alerts and other components."],
+work:["Linked Bootstrap to an HTML webpage.","Created responsive layouts using grid classes.","Designed buttons and navigation bars.","Created content cards using Bootstrap components.","Tested webpage responsiveness."],
+out:"Learned how Bootstrap simplifies website designing and helps create responsive layouts using predefined classes."}
+];
+const daysEl=document.getElementById('days'),panel=document.getElementById('panel');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const list=(t,a)=>`<${t}>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</${t}>`;
+let cur=null,done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('diaryDone')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('diaryDone',JSON.stringify([...done]))}catch(e){}};
+function prog(){
+  document.querySelectorAll('.day').forEach(b=>b.classList.toggle('done',done.has(+b.dataset.n)));
+  document.getElementById('ptxt').textContent=`Progress: ${done.size} of ${D.length} days marked as read`;
+  document.getElementById('pbar').style.width=(done.size/D.length*100)+'%';
+}
+function show(n){
+  const i=D.findIndex(x=>x.n===n);if(i<0)return;const d=D[i];cur=n;
+  document.querySelectorAll('.day').forEach(b=>b.classList.toggle('active',+b.dataset.n===n));
+  panel.style.animation='none';panel.offsetHeight;panel.style.animation='';
+  panel.innerHTML=`<h2>Day ${d.n}: ${esc(d.topic)}</h2><p class="date">${d.date}</p><p>${esc(d.intro)}</p>
+  <details open><summary>Topics Covered</summary>${list('ol',d.topics)}</details>
+  <details open><summary>Practical Work</summary>${list('ul',d.work)}</details>
+  <details open><summary>Learning Outcome</summary><p>${esc(d.out)}</p></details>
+  <div class="nav"><button class="btn" id="prev" ${i?'':'disabled'}>← Previous</button>
+  <button class="btn primary" id="mark">${done.has(n)?'✓ Marked as read':'Mark as read'}</button>
+  <button class="btn" id="next" ${i<D.length-1?'':'disabled'}>Next →</button></div>`;
+  document.getElementById('prev').onclick=()=>show(D[i-1].n);
+  document.getElementById('next').onclick=()=>show(D[i+1].n);
+  document.getElementById('mark').onclick=()=>{done.has(n)?done.delete(n):done.add(n);save();prog();show(n)};
+  history.replaceState(null,'','#day-'+n);
+}
+D.forEach(d=>{const b=document.createElement('button');b.className='day';b.dataset.n=d.n;
+  b.innerHTML=`<b>Day ${d.n}</b><span>${d.date.split(' (')[0]}</span>`;b.onclick=()=>show(d.n);daysEl.appendChild(b);});
+document.getElementById('q').addEventListener('input',e=>{
+  const t=e.target.value.toLowerCase().trim();
+  document.querySelectorAll('.day').forEach(b=>{
+    const d=D.find(x=>x.n===+b.dataset.n);
+    const hay=(d.topic+' '+d.intro+' '+d.topics.join(' ')+' '+d.work.join(' ')+' '+d.out+' day '+d.n).toLowerCase();
+    b.classList.toggle('hide',!!t&&!hay.includes(t));
+  });
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const i=D.findIndex(x=>x.n===cur);
+  if(e.key==='ArrowRight')show(D[Math.min(i+1,D.length-1)].n);
+  if(e.key==='ArrowLeft'&&i>0)show(D[i-1].n);
+});
+prog();
+const m=location.hash.match(/^#day-(\d+)$/);if(m)show(+m[1]);
+</script>
+</body>
+</html>
